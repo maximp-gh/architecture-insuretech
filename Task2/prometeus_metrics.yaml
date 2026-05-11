@@ -1,0 +1,22 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+   name: scaletestapp-sm
+   namespace: default
+   labels:
+     #serviceMonitorSelector: prometheus
+     app: scaletestapp
+     release: prometheus-operator
+spec:
+   endpoints:
+      - port: metrics
+        #targetport: 8080
+        path: /metrics # Имя порта из вашего Service.
+   namespaceSelector:
+     matchNames:
+       - default
+   selector:
+     matchLabels:
+      app: scaletestapp  # Этот тег должен совпадать с тегом в вашем Service.
+      release: prometheus-operator      
+ 
