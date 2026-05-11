@@ -1,0 +1,84 @@
+graphql
+
+#API сервиса управления клиентскими данными
+type Query {
+  client(id: ID!): Client
+  clientDocuments(id: ID!): [Document!]!
+  clientRelatives(id: ID!): [Relative!]!
+}
+
+#Информация о клиенте
+type Client {
+  id: ID!
+  name: String!
+  age: Int!
+}
+
+#Информация о документе клиента
+type Document {
+  id: ID!
+  type: String!
+  number: String!
+  issueDate: String!
+  expiryDate: String!
+}
+
+#Информация о родственнике клиента
+type Relative {
+  id: ID!
+  relationType: String!
+  name: String!
+  age: Int!
+}
+
+
+#Получаем пользователя с частью атрибутов
+query {
+  client(id: "123") {
+    name
+    age
+  }
+}
+
+
+#Получаем документы пользователя
+query {
+  client(id: "123") {
+    id
+    name
+    documents: clientDocuments(id: "123") {
+      type
+      number
+      issueDate
+      expiryDate
+    }
+  }
+}
+
+# Получаем информацию о родственниках
+query  {
+  clientRelatives(id: "123") {
+    id
+    relationType
+    name
+    age
+  }
+}
+
+
+#Получаем все - вместо 3х REST запросов
+query {
+  client(id: "123") {
+    id
+    name
+    age
+  }
+  documents: clientDocuments(id: "123") {
+    type
+    number
+  }
+  relatives: clientRelatives(id: "123") {
+    name
+    relationType
+  }
+}
